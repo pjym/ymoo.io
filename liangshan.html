@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四川凉山彝族自治州 | 探索彝族文化与自然奇观</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Tailwind CSS 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D81E5B', // 彝族特色红色
+                        secondary: '#FBBF24', // 彝族特色金黄色
+                        dark: '#1A2B49',
+                        light: '#F8FAFC',
+                        accent: '#0EA5E9'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif']
+                    },
+                    backgroundImage: {
+                        'hero-gradient': 'linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(26, 43, 73, 0.8))'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .transition-transform-opacity {
+                transition-property: transform, opacity;
+            }
+            .scale-hover {
+                @apply transition-transform duration-500 hover:scale-105;
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+        }
+    </style>
+    <!-- 导入字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light text-dark overflow-x-hidden">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-500">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center bg-transparent">
+            <a href="#" class="text-2xl font-heading font-bold text-white text-shadow flex items-center">
+                <i class="fa fa-mountain mr-2"></i>
+                <span>凉山探索</span>
+            </a>
+            
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-white hover:text-secondary transition-colors font-medium">首页</a>
+                <a href="#about" class="text-white hover:text-secondary transition-colors font-medium">凉山简介</a>
+                <a href="#attractions" class="text-white hover:text-secondary transition-colors font-medium">景点介绍</a>
+                <a href="#culture" class="text-white hover:text-secondary transition-colors font-medium">民族文化</a>
+                <a href="#contact" class="bg-primary text-white px-5 py-2 rounded-full hover:bg-opacity-90 transition-all transform hover:scale-105">
+                    旅游咨询
+                </a>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menu-toggle" class="md:hidden text-white text-2xl focus:outline-none">
+                <i class="fa fa-bars"></i>
+            </button>
+        </nav>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark bg-opacity-95 bg-blur">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#home" class="text-white hover:text-secondary transition-colors py-2">首页</a>
+                <a href="#about" class="text-white hover:text-secondary transition-colors py-2">凉山简介</a>
+                <a href="#attractions" class="text-white hover:text-secondary transition-colors py-2">景点介绍</a>
+                <a href="#culture" class="text-white hover:text-secondary transition-colors py-2">民族文化</a>
+                <a href="#contact" class="bg-primary text-white px-5 py-3 rounded-full text-center hover:bg-opacity-90 transition-all">
+                    旅游咨询
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域（全屏轮播） -->
+    <section id="home" class="relative h-screen overflow-hidden">
+        <div class="carousel relative w-full h-full">
+            <!-- 轮播图片1 -->
+            <div class="carousel-item absolute inset-0 opacity-100 transition-opacity duration-1000">
+                <img src="https://picsum.photos/id/15/1920/1080" alt="凉山风光" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-hero-gradient flex items-center">
+                    <div class="container mx-auto px-4 md:px-8">
+                        <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-heading font-bold text-white text-shadow leading-tight mb-6">
+                            四川凉山<br>神秘的彝族家园
+                        </h1>
+                        <p class="text-[clamp(1rem,2vw,1.25rem)] text-white text-shadow mb-8 max-w-2xl">
+                            探索中国西南的秘境，感受凉山彝族自治州的壮丽自然风光与深厚民族文化底蕴。
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#about" class="bg-primary hover:bg-opacity-90 text-white px-8 py-4 rounded-full text-lg font-medium transition-all transform hover:scale-105 text-center">
+                                开始探索
+                            </a>
+                            <a href="#attractions" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white border border-white border-opacity-40 px-8 py-4 rounded-full text-lg font-medium transition-all text-center">
+                                浏览景点
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 轮播图片2 -->
+            <div class="carousel-item absolute inset-0 opacity-0 transition-opacity duration-1000">
+                <img src="https://picsum.photos/id/18/1920/1080" alt="彝族风情" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-hero-gradient flex items-center">
+                    <div class="container mx-auto px-4 md:px-8">
+                        <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-heading font-bold text-white text-shadow leading-tight mb-6">
+                            彝族文化<br>千年传承的民族瑰宝
+                        </h1>
+                        <p class="text-[clamp(1rem,2vw,1.25rem)] text-white text-shadow mb-8 max-w-2xl">
+                            走进彝族人民的生活，体验火把节的热烈氛围，欣赏精美彝族服饰，聆听远古传说。
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#culture" class="bg-primary hover:bg-opacity-90 text-white px-8 py-4 rounded-full text-lg font-medium transition-all transform hover:scale-105 text-center">
+                                了解彝族文化
+                            </a>
+                            <a href="#attractions" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white border border-white border-opacity-40 px-8 py-4 rounded-full text-lg font-medium transition-all text-center">
+                                探索自然风光
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 轮播图片3 -->
+            <div class="carousel-item absolute inset-0 opacity-0 transition-opacity duration-1000">
+                <img src="https://picsum.photos/id/29/1920/1080" alt="螺髻山风光" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-hero-gradient flex items-center">
+                    <div class="container mx-auto px-4 md:px-8">
+                        <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-heading font-bold text-white text-shadow leading-tight mb-6">
+                            自然奇观<br>山水之间的壮美画卷
+                        </h1>
+                        <p class="text-[clamp(1rem,2vw,1.25rem)] text-white text-shadow mb-8 max-w-2xl">
+                            从螺髻山的雄奇到邛海的秀美，凉山拥有令人惊叹的自然景观，等待着你的发现。
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#attractions" class="bg-primary hover:bg-opacity-90 text-white px-8 py-4 rounded-full text-lg font-medium transition-all transform hover:scale-105 text-center">
+                                发现自然奇观
+                            </a>
+                            <a href="#contact" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white border border-white border-opacity-40 px-8 py-4 rounded-full text-lg font-medium transition-all text-center">
+                                旅游咨询
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 轮播指示器 -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-3">
+            <button class="carousel-dot w-3 h-3 rounded-full bg-white opacity-100 transition-opacity" data-index="0"></button>
+            <button class="carousel-dot w-3 h-3 rounded-full bg-white opacity-50 transition-opacity" data-index="1"></button>
+            <button class="carousel-dot w-3 h-3 rounded-full bg-white opacity-50 transition-opacity" data-index="2"></button>
+        </div>
+        
+        <!-- 向下滚动箭头 -->
+        <a href="#about" class="absolute bottom-8 left-4 md:left-8 text-white text-3xl animate-bounce">
+            <i class="fa fa-chevron-down"></i>
+        </a>
+    </section>
+
+    <!-- 凉山简介 -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.875rem,4vw,2.75rem)] font-heading font-bold text-dark mb-4">凉山彝族自治州简介</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">位于四川省西南部，是中国最大的彝族聚居区，拥有丰富的自然资源和深厚的民族文化底蕴。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-heading font-bold text-primary">地理位置</h3>
+                    <p class="text-gray-700">凉山彝族自治州位于四川省西南部，地处川滇交界处，北起大渡河，南至金沙江，是四川通往云南的重要门户。全州幅员面积6.04万平方公里，辖17个县市。</p>
+                    
+                    <h3 class="text-2xl font-heading font-bold text-primary">历史沿革</h3>
+                    <p class="text-gray-700">凉山历史悠久，早在新石器时代就有人类在此繁衍生息。汉代时设置越嶲郡，唐代属南诏国，明清时期实行土司制度。1952年成立凉山彝族自治区，1955年改为凉山彝族自治州。</p>
+                    
+                    <h3 class="text-2xl font-heading font-bold text-primary">民族构成</h3>
+                    <p class="text-gray-700">凉山是一个多民族聚居的地区，有彝族、汉族、藏族、蒙古族、回族、苗族等14个世居民族。其中彝族人口占总人口的48.5%，是中国最大的彝族聚居区。</p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="rounded-xl overflow-hidden shadow-lg scale-hover">
+                        <img src="https://picsum.photos/id/10/600/800" alt="凉山风光" class="w-full h-full object-cover">
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-lg scale-hover">
+                        <img src="https://picsum.photos/id/15/600/600" alt="彝族村寨" class="w-full h-full object-cover">
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-lg scale-hover">
+                        <img src="https://picsum.photos/id/18/600/600" alt="凉山山水" class="w-full h-full object-cover">
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-lg scale-hover">
+                        <img src="https://picsum.photos/id/29/600/800" alt="彝族风情" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 热门景点 -->
+    <section id="attractions" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.875rem,4vw,2.75rem)] font-heading font-bold text-dark mb-4">凉山著名景点</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">凉山拥有丰富多样的自然景观和人文景观，从壮美山脉到清澈湖泊，从古老寺庙到民族村落。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 邛海 -->
+                <div class="attraction-card rounded-xl overflow-hidden shadow-lg group">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://picsum.photos/id/106/800/600" alt="邛海" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <h3 class="absolute bottom-4 left-6 text-2xl font-heading font-bold text-white">邛海</h3>
+                    </div>
+                    <div class="p-6 bg-white">
+                        <p class="text-gray-600 mb-4">四川省第二大淡水湖，位于西昌市东南，水域面积约31平方公里，是凉山著名的旅游胜地。湖畔风光秀丽，四季宜人。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-medium">西昌市</span>
+                            <a href="#" class="text-primary font-medium inline-flex items-center hover:underline">
+                                查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 螺髻山 -->
+                <div class="attraction-card rounded-xl overflow-hidden shadow-lg group">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://picsum.photos/id/28/800/600" alt="螺髻山" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <h3 class="absolute bottom-4 left-6 text-2xl font-heading font-bold text-white">螺髻山</h3>
+                    </div>
+                    <div class="p-6 bg-white">
+                        <p class="text-gray-600 mb-4">国家级风景名胜区，主峰海拔4359米，因山体形似青螺而得名。山上冰川遗迹众多，温泉资源丰富，风景独特。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-medium">普格县</span>
+                            <a href="#" class="text-primary font-medium inline-flex items-center hover:underline">
+                                查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 泸沽湖 -->
+                <div class="attraction-card rounded-xl overflow-hidden shadow-lg group">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://picsum.photos/id/15/800/600" alt="泸沽湖" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <h3 class="absolute bottom-4 left-6 text-2xl font-heading font-bold text-white">泸沽湖</h3>
+                    </div>
+                    <div class="p-6 bg-white">
+                        <p class="text-gray-600 mb-4">位于川滇交界处，素有"高原明珠"之称。湖光山色秀美，摩梭人独特的母系社会文化更是吸引了众多游客。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-medium">盐源县</span>
+                            <a href="#" class="text-primary font-medium inline-flex items-center hover:underline">
+                                查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 会理古城 -->
+                <div class="attraction-card rounded-xl overflow-hidden shadow-lg group">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://picsum.photos/id/24/800/600" alt="会理古城" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <h3 class="absolute bottom-4 left-6 text-2xl font-heading font-bold text-white">会理古城</h3>
+                    </div>
+                    <div class="p-6 bg-white">
+                        <p class="text-gray-600 mb-4">国家历史文化名城，始建于西汉，有着2000多年的历史。古城保存完好，建筑风格独特，是体验历史文化的好去处。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-medium">会理市</span>
+                            <a href="#" class="text-primary font-medium inline-flex items-center hover:underline">
+                                查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 火把节广场 -->
+                <div class="attraction-card rounded-xl overflow-hidden shadow-lg group">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://picsum.photos/id/180/800/600" alt="火把节广场" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <h3 class="absolute bottom-4 left-6 text-2xl font-heading font-bold text-white">火把节广场</h3>
+                    </div>
+                    <div class="p-6 bg-white">
+                        <p class="text-gray-600 mb-4">位于西昌市，是彝族火把节的主要举办地。每年农历六月二十四日，这里都会举行盛大的火把节庆祝活动。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-medium">西昌市</span>
+                            <a href="#" class="text-primary font-medium inline-flex items-center hover:underline">
+                                查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 灵山寺 -->
+                <div class="attraction-card rounded-xl overflow-hidden shadow-lg group">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://picsum.photos/id/65/800/600" alt="灵山寺" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <h3 class="absolute bottom-4 left-6 text-2xl font-heading font-bold text-white">灵山寺</h3>
+                    </div>
+                    <div class="p-6 bg-white">
+                        <p class="text-gray-600 mb-4">凉山著名的佛教寺庙，始建于清代，位于冕宁县境内。寺内环境幽静，香火旺盛，是凉山重要的宗教活动场所。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-medium">冕宁县</span>
+                            <a href="#" class="text-primary font-medium inline-flex items-center hover:underline">
+                                查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 彝族文化 -->
+    <section id="culture" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.875rem,4vw,2.75rem)] font-heading font-bold text-dark mb-4">彝族文化</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">彝族是凉山的主体民族，拥有悠久的历史和灿烂的文化，形成了独特的民族风情。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- 文化元素 -->
+                <div class="space-y-12">
+                    <!-- 火把节 -->
+                    <div class="flex gap-6 items-start">
+                        <div class="flex-shrink-0 w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white text-2xl">
+                            <i class="fa fa-fire"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-heading font-bold text-dark mb-3">火把节</h3>
+                            <p class="text-gray-600">彝族最盛大的传统节日，每年农历六月二十四日举行，为期三天。节日期间，人们点燃火把，载歌载舞，举行各种庆祝活动，象征着驱邪避灾、祈求丰收。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 彝族服饰 -->
+                    <div class="flex gap-6 items-start">
+                        <div class="flex-shrink-0 w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white text-2xl">
+                            <i class="fa fa-scissors"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-heading font-bold text-dark mb-3">彝族服饰</h3>
+                            <p class="text-gray-600">彝族服饰色彩鲜艳，图案精美，工艺精湛。特别是女性服饰，通常包括头帕、上衣、裙子、腰带等部分，绣有各种象征吉祥的图案，如火焰纹、羊角纹等。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 毕摩文化 -->
+                    <div class="flex gap-6 items-start">
+                        <div class="flex-shrink-0 w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white text-2xl">
+                            <i class="fa fa-book"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-heading font-bold text-dark mb-3">毕摩文化</h3>
+                            <p class="text-gray-600">毕摩是彝族传统文化的传承者，他们精通彝族文字、历史、历法、宗教等知识，在彝族社会中扮演着重要角色。毕摩文化是彝族文化的重要组成部分。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 彝族音乐 -->
+                    <div class="flex gap-6 items-start">
+                        <div class="flex-shrink-0 w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white text-2xl">
+                            <i class="fa fa-music"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-heading font-bold text-dark mb-3">彝族音乐</h3>
+                            <p class="text-gray-600">彝族音乐丰富多彩，有史诗般的叙事歌，也有欢快的舞曲。月琴、口弦、马布等是彝族传统乐器，具有独特的音色和演奏技巧。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 文化展示图片 -->
+                <div class="relative">
+                    <img src="https://picsum.photos/id/169/800/1200" alt="彝族文化展示" class="w-full h-full object-cover rounded-xl shadow-2xl">
+                    <div class="absolute -bottom-8 -left-8 bg-white p-6 rounded-xl shadow-lg max-w-xs hidden md:block">
+                        <h4 class="text-xl font-heading font-bold text-dark mb-2">彝族年</h4>
+                        <p class="text-gray-600">彝族年是彝族的传统节日，相当于汉族的春节。每年农历十月初一举行，人们会穿上盛装，杀猪宰羊，祭祀祖先，走亲访友，共度佳节。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 旅游信息 -->
+    <section id="travel-info" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.875rem,4vw,2.75rem)] font-heading font-bold text-dark mb-4">旅游信息</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">计划前往凉山旅游？这里有一些实用信息，帮助你更好地规划行程。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 最佳旅游时间 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="w-16 h-16 rounded-full bg-primary bg-opacity-20 flex items-center justify-center text-primary text-2xl mb-6">
+                        <i class="fa fa-calendar"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading font-bold text-dark mb-4">最佳旅游时间</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-primary mt-1 mr-2"></i>
+                            <span>春季（3-5月）：气候宜人，山花开遍</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-primary mt-1 mr-2"></i>
+                            <span>夏季（6-8月）：可避暑，但注意雨季</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-primary mt-1 mr-2"></i>
+                            <span>秋季（9-11月）：天高云淡，秋色迷人</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-times text-gray-400 mt-1 mr-2"></i>
+                            <span>冬季（12-2月）：部分地区较寒冷</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-star text-secondary mt-1 mr-2"></i>
+                            <span>特别推荐：农历六月二十四日的火把节</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 交通指南 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="w-16 h-16 rounded-full bg-primary bg-opacity-20 flex items-center justify-center text-primary text-2xl mb-6">
+                        <i class="fa fa-plane"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading font-bold text-dark mb-4">交通指南</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fa fa-plane text-primary mt-1 mr-2"></i>
+                            <span>航空：西昌青山机场有直飞北京、上海、广州等城市的航班</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-train text-primary mt-1 mr-2"></i>
+                            <span>铁路：成昆铁路贯穿凉山，西昌站是主要站点</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-car text-primary mt-1 mr-2"></i>
+                            <span>公路：雅西高速、西攀高速等连接凉山与外界</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-bus text-primary mt-1 mr-2"></i>
+                            <span>市内交通：西昌市内有公交、出租车等交通工具</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-primary mt-1 mr-2"></i>
+                            <span>景区交通：各主要景区之间可乘坐长途汽车</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 美食推荐 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="w-16 h-16 rounded-full bg-primary bg-opacity-20 flex items-center justify-center text-primary text-2xl mb-6">
+                        <i class="fa fa-cutlery"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading font-bold text-dark mb-4">美食推荐</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fa fa-cutlery text-primary mt-1 mr-2"></i>
+                            <span>坨坨肉：彝族传统名菜，肉质鲜嫩</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-cutlery text-primary mt-1 mr-2"></i>
+                            <span>酸菜汤：彝族特色汤品，开胃爽口</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-cutlery text-primary mt-1 mr-2"></i>
+                            <span>苦荞粑：营养丰富的传统食品</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-cutlery text-primary mt-1 mr-2"></i>
+                            <span>西昌烧烤：当地特色美食，品种丰富</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-glass text-primary mt-1 mr-2"></i>
+                            <span>杆杆酒：彝族传统酒类，味道独特</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.875rem,4vw,2.75rem)] font-heading font-bold text-dark mb-4">旅游咨询</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">如果您对凉山旅游有任何疑问或需要帮助，请随时联系我们。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- 联系信息 -->
+                <div class="space-y-8">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white">
+                            <i class="fa fa-map-marker"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-dark">地址</h3>
+                            <p class="text-gray-600">四川省凉山彝族自治州西昌市大水井12号</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white">
+                            <i class="fa fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-dark">电话</h3>
+                            <p class="text-gray-600">0834-1234567</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white">
+                            <i class="fa fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-dark">邮箱</h3>
+                            <p class="text-gray-600">info@liangshantour.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white">
+                            <i class="fa fa-clock-o"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-dark">工作时间</h3>
+                            <p class="text-gray-600">周一至周五: 9:00 - 18:00</p>
+                            <p class="text-gray-600">周六至周日: 10:00 - 16:00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 pt-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-dark flex items-center justify-center text-white hover:bg-primary transition-colors">
+                            <i class="fa fa-weixin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-dark flex items-center justify-center text-white hover:bg-primary transition-colors">
+                            <i class="fa fa-weibo"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-dark flex items-center justify-center text-white hover:bg-primary transition-colors">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-dark flex items-center justify-center text-white hover:bg-primary transition-colors">
+                            <i class="fa fa-youtube-play"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 地图 -->
+                <div class="rounded-xl overflow-hidden shadow-lg h-96">
+                    <!-- 这里可以替换为实际的地图，现在使用占位图 -->
+                    <img src="https://picsum.photos/id/36/800/600" alt="凉山地图" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 关于我们 -->
+                <div>
+                    <h3 class="text-xl font-heading font-bold mb-4">凉山旅游</h3>
+                    <p class="text-gray-400 mb-6">探索四川凉山彝族自治州的自然风光与民族文化，体验不一样的旅程。</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-youtube-play text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 快速链接 -->
+                <div>
+                    <h3 class="text-xl font-heading font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">凉山简介</a></li>
+                        <li><a href="#attractions" class="text-gray-400 hover:text-white transition-colors">景点介绍</a></li>
+                        <li><a href="#culture" class="text-gray-400 hover:text-white transition-colors">民族文化</a></li>
+                        <li><a href="#travel-info" class="text-gray-400 hover:text-white transition-colors">旅游信息</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">旅游咨询</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 热门景点 -->
+                <div>
+                    <h3 class="text-xl font-heading font-bold mb-4">热门景点</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">邛海</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">螺髻山</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">泸沽湖</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">会理古城</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">火把节广场</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">灵山寺</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 订阅 -->
+                <div>
+                    <h3 class="text-xl font-heading font-bold mb-4">订阅我们</h3>
+                    <p class="text-gray-400 mb-4">订阅我们的电子通讯，获取最新的旅游信息和优惠活动。</p>
+                    <form class="space-y-4">
+                        <div>
+                            <input type="email" placeholder="您的邮箱地址" class="w-full px-4 py-3 rounded-lg bg-dark-600 text-white border border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-opacity-90 text-white px-4 py-3 rounded-lg font-medium transition-all">
+                            订阅
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 mb-4 md:mb-0">© 2023 凉山旅游. 保留所有权利.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors">隐私政策</a>
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors">使用条款</a>
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors">Cookie 政策</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg transform scale-0 transition-transform duration-300">
+        <i class="fa fa-chevron-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('back-to-top');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark', 'bg-opacity-90', 'shadow-md');
+                navbar.classList.remove('bg-transparent');
+                
+                backToTop.classList.remove('scale-0');
+                backToTop.classList.add('scale-100');
+            } else {
+                navbar.classList.remove('bg-dark', 'bg-opacity-90', 'shadow-md');
+                navbar.classList.add('bg-transparent');
+                
+                backToTop.classList.add('scale-0');
+                backToTop.classList.remove('scale-100');
+            }
+        });
+        
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuToggle.querySelector('i');
+            
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+        
+        // 轮播功能
+        const carouselItems = document.querySelectorAll('.carousel-item');
+        const carouselDots = document.querySelectorAll('.carousel-dot');
+        let currentSlide = 0;
+        const totalSlides = carouselItems.length;
+        
+        function showSlide(index) {
+            carouselItems.forEach(item => item.classList.remove('opacity-100'));
+            carouselItems.forEach(item => item.classList.add('opacity-0'));
+            
+            carouselDots.forEach(dot => dot.classList.remove('opacity-100'));
+            carouselDots.forEach(dot => dot.classList.add('opacity-50'));
+            
+            carouselItems[index].classList.remove('opacity-0');
+            carouselItems[index].classList.add('opacity-100');
+            
+            carouselDots[index].classList.remove('opacity-50');
+            carouselDots[index].classList.add('opacity-100');
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+        
+        // 自动轮播
+        let slideInterval = setInterval(nextSlide, 5000);
+        
+        // 点击指示点切换轮播
+        carouselDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                clearInterval(slideInterval);
+                currentSlide = index;
+                showSlide(currentSlide);
+                slideInterval = setInterval(nextSlide, 5000);
+            });
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动端菜单（如果打开）
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    const icon = menuToggle.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 返回顶部按钮
+        document.getElementById('back-to-top').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
